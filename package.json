@@ -1,0 +1,26 @@
+{
+  "name": "projetoedutech-arthur",
+  "version": "1.0.0",
+  "description": "��#\u0000 \u0000P\u0000r\u0000o\u0000j\u0000e\u0000t\u0000o\u0000E\u0000d\u0000u\u0000T\u0000e\u0000c\u0000h\u0000\r\u0000 \u0000",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arthurr2332-cmd/ProjetoEduTech-Arthur.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/arthurr2332-cmd/ProjetoEduTech-Arthur/issues"
+  },
+  "homepage": "https://github.com/arthurr2332-cmd/ProjetoEduTech-Arthur#readme",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0"
+  }
+}
