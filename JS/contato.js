@@ -45,3 +45,27 @@ try{
 }
 
 })
+
+const formulario = document.querySelector("#formContato");
+const retorno = document.querySelector("#retornoContato");
+
+formulario.addEventListener("submit", function (evento) {
+  // O navegador já conferiu required e type="email".
+  evento.preventDefault(); // Mantém o teste na própria página.
+
+  const nome = document.querySelector("#nomeContato").value.trim();
+  const mensagem = document.querySelector("#mensagemContato").value.trim();
+
+  if (nome === "") {
+    retorno.textContent = "Digite seu nome.";
+    return;
+  }
+
+  if (mensagem === "") {
+    retorno.textContent = "Digite sua mensagem.";
+    return;
+  }
+
+  retorno.textContent = "Teste concluído. Nenhuma mensagem foi enviada.";
+  console.info("EduTech: formulário validado.");
+});
