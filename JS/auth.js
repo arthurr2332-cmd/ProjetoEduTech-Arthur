@@ -45,7 +45,7 @@ if (formCadastro) {
 
       // Login OK -> redireciona para a pagina de cursos
       if(resposta.ok){
-            window.location.href("../PAGES/cursos.html")
+          window.location.href = "../PAGES/cursos.html";
       }
 
       // 200 - 299 = sucesso > limpa o form
