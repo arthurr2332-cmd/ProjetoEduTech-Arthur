@@ -62,16 +62,27 @@ app.use(session(sessionConfig))
 // 1 - Define a rota do tipo POST "/contato"
 // Quando o form enviar dados para /contato, 
 // essa função executa 
-app.post("/contato",(req,res) => {
-    // 7 - req-body contém os 
-    // dados enviados pelo form (nome,email,mensagem)
-    console.log(req.body);   
-        // Mostra os dados no terminal pra você ver
-    
-    // 8 - Envia uma resposta de volta para o navegador
-    res.send("Mensagem recebida com sucesso!");
-    });
-
+// Recebe e salva os dados do formulário
+app.post("/contato", async (req,res) => {
+    try{
+        const {nome,email,mensagem} = req.body;
+        // Valida os campos e evita textos apenas com espaços
+        if(typeof nome !== "string" || typeof email !== "string" ||
+           typeof mensagem !== "string" || !nome.trim() ||
+           !email.trim() || !mensagem.trim()){
+            return res.status(400).json({erro: "Preencha todos os campos!"});
+        }
+        // Insere os dados no banco de dados
+        await db.execute(
+            "INSERT INTO tb_contatos(nome,email,mensagem) VALUES(?,?,?)",
+            [nome,email,mensagem]
+        );
+        res.status(201).json({mensagem: "Mensagem enviada com sucesso!"});
+    } catch(erro){
+        console.error(erro);
+        res.status(500).json({erro: "Erro ao enviar mensagem!"});
+    }
+});
 // 2 - Define a rota POST "/cadastro"
 //aponta para cadastro.html
 app.post("/cadastro",async (req,res) => {
@@ -148,16 +159,18 @@ app.post("/login", async (req,res) => {
             return res.status(401).json({erro: "Senha inválida!"})
         }
 
-        req.session.usuario = {
-            // Cria a sessão do servidor
-            //   com os dados do usuário no navegador
-            id : usuario.id, //ID interno do usuário
-            nome: usuario.nome, // nome para exibir na interface
-            email: usuario.email //email para referencia futura
-        }
-        res.status(200).json({mensagem: "Login realizado com sucesso!"})
-        // status 200 -> sucesso!
-
+      // Verifica se existe uma sessão ativa
+        app.get("/me", (req,res) => {
+        
+            if(!req.session.usuario){
+        
+            return res.status(401).json({logado: false});
+    }
+    res.json({
+        logado: true,
+        usuario: req.session.usuario
+    });
+});
     } catch(erro){
         console.error(erro); // aparece no terminal
         res.status(500).json({erro: "Erro ao fazer login"});

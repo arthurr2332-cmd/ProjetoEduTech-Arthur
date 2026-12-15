@@ -20,28 +20,28 @@ form.addEventListener("submit", async function(event){
 
 
 // 2 - PARTE - ENVIO DOS DADOS PARA O SERVIDOR E RESPOSTA
-try{
+// Certifique-se de que a função externa tenha "async"
+try {
     // 6 - Envia os dados para o servidor usando FETCH
-    const resposta = await fetch("http://localhost:3000/contato",{
-        method: "POST",     // POST = estamos enviando dados
-        headers:{
-            "Content-type": "application/json" // Avisa que o formato é do tipo JSON
+    const resposta = await fetch("http://localhost:3000/contato", {
+        method: "POST", // POST = estamos enviando dados
+        headers: {
+            "Content-Type": "application/json" // Padrão com "T" maiúsculo
         },
-        body:JSON.stringify(novaMensagem) // Converte o objeto parqa JSON
+        body: JSON.stringify(novaMensagem) // Converte o objeto para JSON
     });
 
-    //Lê a resposta que o servidor enviou de volta
-    const dados = await resposta.text()
+    // Lê a resposta que o servidor enviou de volta
+    const dados = await resposta.json();
+    alert(dados.mensagem || dados.erro);
 
-    // 8 -  Mostra a resposta para o usuário
-    alert(dados)
+    if (resposta.ok) {
+        form.reset();
+    }
 
-    // 9 - Limpa os campos do form após o envio
-    form.reset();
-    
-} catch(erro){
-    // 10 - Se algo deu errado, retorna mensagem de erro
-    console.log("Erro: ", erro)
+} catch (erro) {
+    console.log("Erro: ", erro);
+    alert("Erro ao conectar com o servidor!");
 }
 
-})
+});
