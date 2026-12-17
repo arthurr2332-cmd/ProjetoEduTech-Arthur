@@ -1,3 +1,4 @@
+
 const formCadastro = document.getElementById("formCadastro");
 
 // Cria uma variável para receber a URL da Requisição API
@@ -43,14 +44,11 @@ if (formCadastro) {
       // Exibe mensagem de sucesso JS
       mensagem.textContent = dados.mensagem || dados.erro;
 
-      // Login OK -> redireciona para a pagina de cursos
-      if(resposta.ok){
-          window.location.href = "../PAGES/cursos.html";
-      }
-
       // 200 - 299 = sucesso > limpa o form
       if (resposta.ok) {
         formCadastro.reset();
+        // Login OK -> redireciona para a pagina de cursos
+        window.location.href = "../PAGES/cursos.html";
       }
     } catch (erro) {
       mensagem.textContent = erro;
@@ -86,6 +84,18 @@ if (formLogin) {
         credentials: "include", // Necessário para os cookie da sessão funcionar
         body: JSON.stringify({ email, senha }),
       });
+
+      // Lê a resposta como objeto JS
+      const dados = await resposta.json();
+
+      // Exibe mensagem de sucesso ou erro
+      mensagem.textContent = dados.mensagem || dados.erro;
+
+      // Login OK -> redireciona para a pagina de cursos
+      if (resposta.ok) {
+        formLogin.reset();
+        window.location.href = "../PAGES/cursos.html";
+      }
     } catch (erro){
         console.log(erro); // Aparece para o dev no terminal
         mensagem.textContent="Erro ao conectar com o servidor"
